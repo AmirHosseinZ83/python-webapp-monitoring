@@ -1,0 +1,33 @@
+services:
+
+  webapp:
+    build:
+      context: .
+
+    container_name: python-webapp
+
+    ports:
+      - "8080:5000"
+
+    volumes:
+      - ./config/colors.json:/app/config/colors.json:ro
+
+    restart: unless-stopped
+    
+
+    cpus: 1.0
+    mem_limit: 256m
+
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=Asia/Tehran
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"
+      interval: 30s
+      timeout: 5s
+      retries: 3

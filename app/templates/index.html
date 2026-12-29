@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DevOps Monitoring Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: {{ background }};
+            color: white;
+            transition: background 0.4s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            padding: 35px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.13);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .value {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .progress-track {
+            height: 12px;
+            width: 100%;
+            background: rgba(0,0,0,0.25);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 14px;
+            background: rgba(34,197,94,0.25);
+            color: #bbf7d0;
+            border: 1px solid rgba(34,197,94,0.6);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .refresh {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: #222;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .refresh:hover {
+            opacity: 0.85;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card-header">
+        <span class="status">● RUNNING</span>
+        <span>{{ color_name }}</span>
+    </div>
+
+    <h1>Hello World!</h1>
+
+    <p class="subtitle">
+        DevOps Monitoring Dashboard
+    </p>
+
+    <!-- CPU MONITOR -->
+    <div class="card">
+
+        <div class="card-header">
+            <span class="label">CPU Usage</span>
+            <span class="value">{{ metrics.cpu }}%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-bar"
+                 style="width: {{ [metrics.cpu, 100] | min }}%;
+                        background: {{ cpu_bar_color }};">
+            </div>
+        </div>
+
+        <div class="details">
+            <span>Python Process</span>
+            <span>CPU Limit: 1 Core</span>
+        </div>
+
+    </div>
+
+    <!-- RAM MONITOR -->
+    <div class="card">
+
+        <div class="card-header">
+            <span class="label">RAM Usage</span>
+            <span class="value">{{ metrics.memory }} MB</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-bar"
+                 style="width: {{ [metrics.memory_percent, 100] | min }}%;
+                        background: {{ ram_bar_color }};">
+            </div>
+        </div>
+
+        <div class="details">
+            <span>{{ metrics.memory_percent }}% Used</span>
+            <span>Limit: 256 MB</span>
+        </div>
+
+    </div>
+
+    <!-- APPLICATION UPTIME -->
+    <div class="card">
+
+        <div class="card-header">
+            <span class="label">Application Uptime</span>
+            <span class="value">⏱</span>
+        </div>
+
+        <div class="value">
+            {{ metrics.uptime }}
+        </div>
+
+        <div class="details">
+            <span>Since Application Start</span>
+            <span>Active</span>
+        </div>
+
+    </div>
+
+    <!-- DATE AND TIME -->
+    <div class="card">
+
+        <div class="label">Last Updated</div>
+
+        <div class="value" style="margin-top: 12px;">
+            {{ metrics.timestamp }}
+        </div>
+
+    </div>
+
+    <button class="refresh" onclick="location.reload()">
+        ↻ Refresh Dashboard
+    </button>
+
+    <div class="footer">
+        Powered by Python · Flask · Docker · psutil
+    </div>
+
+</div>
+
+</body>
+</html>
